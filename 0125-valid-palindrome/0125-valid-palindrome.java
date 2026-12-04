@@ -1,21 +1,15 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        String res = s.toLowerCase();
-        res = res.replaceAll("[^a-z0-9]","");
+        s = s.replaceAll("[^a-zA-Z0-9]","").toLowerCase();
+        int n = s.length();
+        String copy = "";
 
-        String original = res;
-        char[] arr = res.toCharArray();
-        int low = 0;
-        int high = res.length() - 1;
-        while(low <= high){
-            char temp = arr[low];
-            arr[low] = arr[high];
-            arr[high] = temp;
-
-            low++;
-            high--;
+        for(int i = n-1; i >= 0; i--){
+            copy += s.charAt(i);
         }
-        res = new String(arr);
-        return original.equals(res);
+        if(s.equals(copy)){
+            return true;
+        }
+        return false;
     }
 }
