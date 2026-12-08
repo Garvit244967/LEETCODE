@@ -1,22 +1,22 @@
 class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        ArrayList<Integer> arr = new ArrayList<>();
-
-        while(list1 != null){
-            arr.add(list1.val);
-            list1 = list1.next;
+        ArrayList<Integer> l1 = new ArrayList<>();
+        ListNode temp1 = list1;
+        while(temp1 != null){
+            l1.add(temp1.val);
+            temp1 = temp1.next;
         }
-        while(list2 != null){
-            arr.add(list2.val);
-            list2 = list2.next;
+        ListNode temp2 = list2;
+        while(temp2 != null){
+            l1.add(temp2.val);
+            temp2 = temp2.next;
         }
-        Collections.sort(arr);
-
-        ListNode dummy = new ListNode(0);
-        ListNode temp = dummy;
-        for(int x : arr){
-            temp.next = new ListNode(x);
-            temp = temp.next;
+        Collections.sort(l1);
+        ListNode dummy = new ListNode(-1);
+        ListNode curr = dummy;
+        for(int i = 0; i < l1.size(); i++){
+            curr.next = new ListNode(l1.get(i));
+            curr = curr.next;
         }
         return dummy.next;
     }
